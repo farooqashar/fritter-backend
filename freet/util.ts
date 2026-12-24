@@ -28,7 +28,7 @@ const formatDate = (date: Date): string => moment(date).format('MMMM Do YYYY, h:
  */
 const constructFreetResponse = (freet: HydratedDocument<Freet>): FreetResponse => {
   const freetCopy: PopulatedFreet = {
-    ...freet.toObject({
+    ...freet.toObject<PopulatedFreet>({
       versionKey: false // Cosmetics; prevents returning of __v property
     })
   };

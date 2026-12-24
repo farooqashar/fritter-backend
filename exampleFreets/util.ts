@@ -18,7 +18,7 @@ type ExampleFreetResponse = {
  */
 const constructExampleFreetResponse = (freet: HydratedDocument<ExampleFreet>): ExampleFreetResponse => {
   const freetCopy: ExamplePopulatedFreet = {
-    ...freet.toObject({
+    ...freet.toObject<ExamplePopulatedFreet>({
       versionKey: false // Cosmetics; prevents returning of __v property
     })
   };
